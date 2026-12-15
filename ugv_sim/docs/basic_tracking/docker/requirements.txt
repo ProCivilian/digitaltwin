@@ -1,0 +1,11 @@
+# Core
+
+opencv-python
+pyyaml
+loguru
+tqdm
+shapely
+filterpy
+numpy==1.23.5
+
+

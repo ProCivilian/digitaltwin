@@ -1,0 +1,30 @@
+ninja_required_version = 1.3
+cxx = c++
+
+cflags = -pthread -B /home/ai-server/anaconda3/envs/env_byte_track/compiler_compat -Wno-unused-result -Wsign-compare -DNDEBUG -fwrapv -O2 -Wall -fPIC -O2 -isystem /home/ai-server/anaconda3/envs/env_byte_track/include -fPIC -O2 -isystem /home/ai-server/anaconda3/envs/env_byte_track/include -fPIC -I/home/ai-server/Documents/ByteTrack/yolox/layers/csrc -I/home/ai-server/anaconda3/envs/env_byte_track/lib/python3.10/site-packages/torch/include -I/home/ai-server/anaconda3/envs/env_byte_track/lib/python3.10/site-packages/torch/include/torch/csrc/api/include -I/home/ai-server/anaconda3/envs/env_byte_track/include/python3.10 -c
+post_cflags = -O3 -DTORCH_API_INCLUDE_EXTENSION_H '-DPYBIND11_COMPILER_TYPE="_gcc"' '-DPYBIND11_STDLIB="_libstdcpp"' '-DPYBIND11_BUILD_ABI="_cxxabi1016"' -DTORCH_EXTENSION_NAME=_C -D_GLIBCXX_USE_CXX11_ABI=1 -std=c++17
+cuda_dlink_post_cflags = 
+sycl_dlink_post_cflags = 
+ldflags = 
+
+rule compile
+  command = $cxx -MMD -MF $out.d $cflags -c $in -o $out $post_cflags
+  depfile = $out.d
+  deps = gcc
+
+
+
+
+
+
+
+build /home/ai-server/Documents/ByteTrack/build/temp.linux-x86_64-cpython-310/home/ai-server/Documents/ByteTrack/yolox/layers/csrc/cocoeval/cocoeval.o: compile /home/ai-server/Documents/ByteTrack/yolox/layers/csrc/cocoeval/cocoeval.cpp
+build /home/ai-server/Documents/ByteTrack/build/temp.linux-x86_64-cpython-310/home/ai-server/Documents/ByteTrack/yolox/layers/csrc/vision.o: compile /home/ai-server/Documents/ByteTrack/yolox/layers/csrc/vision.cpp
+
+
+
+
+
+
+
+

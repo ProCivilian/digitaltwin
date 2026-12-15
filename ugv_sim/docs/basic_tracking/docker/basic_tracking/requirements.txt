@@ -1,0 +1,9 @@
+rclpy
+vision_msgs
+sensor_msgs
+std_msgs
+rosgraph_msgs
+cv_bridge
+opencv-python
+numpy==1.23.5
+yolox 
